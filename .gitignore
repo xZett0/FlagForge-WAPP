@@ -1,0 +1,41 @@
+# ---- Visual Studio / .NET Framework ----
+[Bb]in/
+[Oo]bj/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.userprefs
+
+# Build results
+[Dd]ebug/
+[Rr]elease/
+[Xx]64/
+[Xx]86/
+[Bb]uild/
+bld/
+[Ll]og/
+[Ll]ogs/
+
+# NuGet
+*.nupkg
+**/[Pp]ackages/*
+!**/[Pp]ackages/build/
+
+# Publish
+*.[Pp]ublish.xml
+*.pubxml
+*.pubxml.user
+PublishScripts/
+
+*.mdf
+*.ldf
+App_Data/*.mdf
+App_Data/*.ldf
+
+Uploads/
+
+# OS junk
+Thumbs.db
+.DS_Store
