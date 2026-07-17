@@ -4,10 +4,11 @@ using System.Web;
 
 namespace FlagForge.Helpers
 {
+    // Password hashing + session/role guards.
     public static class AuthHelper
     {
-        private const int SaltSize = 16;
-        private const int HashSize = 32;
+        private const int SaltSize = 16;      // 128-bit salt
+        private const int HashSize = 32;      // 256-bit hash
         private const int Iterations = 100000;
 
         // ---- Password hashing (PBKDF2 / SHA256) ----
@@ -35,7 +36,7 @@ namespace FlagForge.Helpers
             }
         }
 
-        // Same PBKDF2 scheme reused to hash challenge flags (never store plaintext flags).
+        // Same PBKDF2 scheme reused to hash challenge flags 
         public static void CreateFlagHash(string flag, out string hashBase64, out string saltBase64)
         {
             CreatePasswordHash(flag.Trim(), out hashBase64, out saltBase64);
@@ -54,6 +55,9 @@ namespace FlagForge.Helpers
             return diff == 0;
         }
 
+        // ---- Session / role helpers ----
+        // Call after a verified login. Pass the user's saved theme so Site.Master
+        // can apply it immediately this session.
         public static void SignIn(int userId, string username, string role, string theme)
         {
             var session = HttpContext.Current.Session;
@@ -92,6 +96,7 @@ namespace FlagForge.Helpers
             HttpContext.Current.Session.Abandon();
         }
 
+        // Call at top of Page_Load on protected pages.
         public static void RequireLogin()
         {
             if (!IsLoggedIn)

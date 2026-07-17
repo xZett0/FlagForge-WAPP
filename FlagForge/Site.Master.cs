@@ -1,9 +1,6 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
 using System.Web.UI;
-using System.Web.UI.WebControls;
+using FlagForge.Helpers;
 
 namespace FlagForge
 {
@@ -11,7 +8,12 @@ namespace FlagForge
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-
+            string set = Request.QueryString["settheme"];
+            if (!string.IsNullOrEmpty(set))
+            {
+                ThemeHelper.SetTheme(set);
+                Response.Redirect(Request.Path);
+            }
         }
     }
 }

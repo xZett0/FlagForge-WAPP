@@ -1,0 +1,24 @@
+/* FlagForge - Light theme. Clean off-white with a deep teal accent. */
+:root {
+    --bg:        #f5f7f9;
+    --surface:   #ffffff;
+    --surface-2: #eef1f5;
+    --border:    #dde3ea;
+    --text:      #17212b;
+    --muted:     #5d6b7a;
+
+    --primary:          #12876a;
+    --primary-contrast: #ffffff;
+    --accent:           #c26a12;
+
+    --danger:      #c0392b;
+    --danger-soft: rgba(192,57,43,.08);
+    --success:      #12876a;
+    --success-soft: rgba(18,135,106,.10);
+
+    --focus-ring: rgba(18,135,106,.20);
+
+    --font-body: "Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    --font-head: "Space Grotesk", "Inter", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}

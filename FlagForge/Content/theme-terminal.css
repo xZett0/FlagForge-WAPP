@@ -1,0 +1,28 @@
+/* FlagForge - Terminal theme. Green phosphor on near-black, all monospace. */
+:root {
+    --bg:        #060a06;
+    --surface:   #0b110b;
+    --surface-2: #0f180f;
+    --border:    #1c331c;
+    --text:      #b7f7b7;
+    --muted:     #5f9e5f;
+
+    --primary:          #39ff5f;
+    --primary-contrast: #05160a;
+    --accent:           #eaff00;
+
+    --danger:      #ff5f56;
+    --danger-soft: rgba(255,95,86,.12);
+    --success:      #39ff5f;
+    --success-soft: rgba(57,255,95,.12);
+
+    --focus-ring: rgba(57,255,95,.25);
+
+    --font-body: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+    --font-head: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+    --font-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+
+/* Small terminal flourishes */
+.brand .mark::before { content: "> "; }
+.hero h1 { letter-spacing: 0; }

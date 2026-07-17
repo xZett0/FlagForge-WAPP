@@ -2,7 +2,6 @@ using System.Text.RegularExpressions;
 
 namespace FlagForge.Helpers
 {
-    // Server-side validation 
     public static class ValidationHelper
     {
         private static readonly Regex EmailRx =
