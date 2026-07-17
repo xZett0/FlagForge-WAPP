@@ -2,6 +2,9 @@ using System.Web;
 
 namespace FlagForge.Helpers
 {
+    // Resolves which theme CSS file to load. Preference order:
+    // logged-in user's saved Theme (session) -> cookie -> default "light".
+    // Site.Master reads GetThemeCss() to build the <link href>.
     public static class ThemeHelper
     {
         public const string CookieName = "ff_theme";
@@ -18,7 +21,7 @@ namespace FlagForge.Helpers
                 var c = ctx.Request.Cookies[CookieName];
                 if (c != null && !string.IsNullOrEmpty(c.Value)) return Normalize(c.Value);
                 // 3) default
-                return "light";
+                return "dark";
             }
         }
 
@@ -35,19 +38,13 @@ namespace FlagForge.Helpers
             ctx.Response.Cookies.Add(cookie);
         }
 
-        // Maps a theme name to its stylesheet path used in Site.Master.
-        public static string GetThemeCss()
-        {
-            return "~/Content/theme-" + CurrentTheme + ".css";
-        }
-
         private static string Normalize(string t)
         {
             switch ((t ?? "").ToLowerInvariant())
             {
-                case "dark": return "dark";
+                case "light": return "light";
                 case "terminal": return "terminal";
-                default: return "light";
+                default: return "dark";
             }
         }
     }

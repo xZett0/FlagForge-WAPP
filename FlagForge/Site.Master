@@ -1,7 +1,7 @@
 ﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.Master.cs" Inherits="FlagForge.SiteMaster" %>
 <%@ Import Namespace="FlagForge.Helpers" %>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="<%= ThemeHelper.CurrentTheme %>">
 <head runat="server">
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -10,7 +10,6 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="crossorigin" />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
     <link href="<%= ResolveUrl("~/Content/site.css") %>" rel="stylesheet" />
-    <link href="<%= ResolveUrl(ThemeHelper.GetThemeCss()) %>" rel="stylesheet" />
     <asp:ContentPlaceHolder ID="head" runat="server"></asp:ContentPlaceHolder>
 </head>
 <body>
