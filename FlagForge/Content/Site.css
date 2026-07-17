@@ -1,3 +1,9 @@
+/* ============================================================
+   FlagForge - single stylesheet: palettes + layout + components.
+   The active palette is chosen by the data-theme attribute on <html>
+   (set by Site.Master from ThemeHelper). No file swapping.
+   ============================================================ */
+
 /* ---- Default palette = dark (used if no data-theme is set) ---- */
 :root,
 :root[data-theme="dark"] {
@@ -113,6 +119,15 @@ code, .mono {
 }
 
 /* ---- Layout ---- */
+/* The ASP.NET <form> wraps header/main/footer, so IT must be the flex column
+   (not body) for the footer to stick to the bottom on short pages. */
+body > form {
+    flex: 1 0 auto;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
 .container {
     width: 100%;
     max-width: 1080px;
@@ -327,6 +342,7 @@ main {
 }
 
 .notice {
+    display: block;
     border-radius: 10px;
     padding: 11px 14px;
     font-size: 14px;

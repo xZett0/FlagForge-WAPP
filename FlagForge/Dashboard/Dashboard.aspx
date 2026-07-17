@@ -7,7 +7,10 @@
             <h1 class="mt-0 mb-0">Your dashboard</h1>
             <p class="muted mb-0">Welcome back, <%= Server.HtmlEncode(FlagForge.Helpers.AuthHelper.CurrentUsername) %>.</p>
         </div>
-        <a class="btn btn-primary" href="<%= ResolveUrl("~/Challenges/List.aspx") %>">Find a challenge</a>
+        <div style="display:flex;gap:10px;">
+            <a class="btn btn-ghost" href="<%= ResolveUrl("~/Challenges/MyChallenges.aspx") %>">My challenges</a>
+            <a class="btn btn-primary" href="<%= ResolveUrl("~/Challenges/List.aspx") %>">Find a challenge</a>
+        </div>
     </div>
 
     <div class="grid grid-3">

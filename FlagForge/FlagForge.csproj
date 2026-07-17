@@ -103,6 +103,11 @@
     <Content Include="Account\Login.aspx" />
     <Content Include="Account\Logout.aspx" />
     <Content Include="Account\Register.aspx" />
+    <Content Include="Challenges\Create.aspx" />
+    <Content Include="Challenges\Detail.aspx" />
+    <Content Include="Challenges\Edit.aspx" />
+    <Content Include="Challenges\List.aspx" />
+    <Content Include="Challenges\MyChallenges.aspx" />
     <Content Include="Contact.aspx" />
     <Content Include="Content\bootstrap-grid.css" />
     <Content Include="Content\bootstrap-grid.min.css" />
@@ -188,6 +193,44 @@
     <Content Include="Site.Mobile.Master" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Challenges\Create.aspx.cs">
+      <DependentUpon>Create.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Challenges\Create.aspx.designer.cs">
+      <DependentUpon>Create.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Challenges\Detail.aspx.cs">
+      <DependentUpon>Detail.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Challenges\Detail.aspx.designer.cs">
+      <DependentUpon>Detail.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Challenges\Edit.aspx.cs">
+      <DependentUpon>Edit.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Challenges\Edit.aspx.designer.cs">
+      <DependentUpon>Edit.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Challenges\List.aspx.cs">
+      <DependentUpon>List.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Challenges\List.aspx.designer.cs">
+      <DependentUpon>List.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Challenges\MyChallenges.aspx.cs">
+      <DependentUpon>MyChallenges.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Challenges\MyChallenges.aspx.designer.cs">
+      <DependentUpon>MyChallenges.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="DAL\CategoryRepository.cs" />
+    <Compile Include="DAL\ChallengeRepository.cs" />
+    <Compile Include="DAL\SubmissionRepository.cs" />
     <Compile Include="DAL\UserRepository.cs" />
     <Compile Include="Data\DbHelper.cs" />
     <Compile Include="Helpers\AuthHelper.cs" />
@@ -272,7 +315,6 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="Admin\" />
-    <Folder Include="Challenges\" />
     <Folder Include="Leaderboard\" />
     <Folder Include="Settings\" />
     <Folder Include="Uploads\" />

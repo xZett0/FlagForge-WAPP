@@ -5,6 +5,10 @@ using FlagForge.Models;
 
 namespace FlagForge.DAL
 {
+    // Example repository showing the pattern every other repo should follow:
+    //  - parameterised SqlParameter (no string concatenation -> no SQL injection)
+    //  - map DataRow -> model in one private Map() method
+    // Member 2 copies this shape for WriteUpRepository / AdminRepository etc.
     public class UserRepository
     {
         public User GetByUsername(string username)
