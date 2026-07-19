@@ -50,14 +50,21 @@ namespace FlagForge.Challenges
             }
         }
 
-        // Exposed to the markup for the status pill.
-        protected string StatusBadge(string status)
+        // Exposed to the markup for the status pill (+ reason when rejected).
+        protected string StatusCell(string status, string rejectReason)
         {
             switch (status)
             {
-                case "Approved": return "<span class='badge badge-easy'>Approved</span>";
-                case "Rejected": return "<span class='badge badge-firstblood'>Rejected</span>";
-                default:         return "<span class='badge badge-medium'>Pending</span>";
+                case "Approved":
+                    return "<span class='badge badge-easy'>Approved</span>";
+                case "Rejected":
+                    string badge = "<span class='badge badge-firstblood'>Rejected</span>";
+                    if (!string.IsNullOrWhiteSpace(rejectReason))
+                        badge += "<div class='muted' style='font-size:12px;margin-top:6px;'>Reason: "
+                                 + Server.HtmlEncode(rejectReason) + "</div>";
+                    return badge;
+                default:
+                    return "<span class='badge badge-medium'>Pending</span>";
             }
         }
 

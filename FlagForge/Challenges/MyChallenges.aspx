@@ -28,7 +28,7 @@
                 <td><%# Server.HtmlEncode((string)Eval("Title")) %></td>
                 <td class="muted"><%# Server.HtmlEncode((string)Eval("CategoryName")) %></td>
                 <td><span class="badge badge-<%# ((string)Eval("Difficulty")).ToLower() %>"><%# Eval("Difficulty") %></span></td>
-                <td><%# StatusBadge((string)Eval("Status")) %></td>
+                <td><%# StatusCell((string)Eval("Status"), Eval("RejectReason") as string) %></td>
                 <td style="text-align:right;white-space:nowrap;">
                     <asp:HyperLink runat="server" CssClass="btn btn-ghost btn-sm"
                         NavigateUrl='<%# ResolveUrl("~/Challenges/Edit.aspx?id=" + Eval("ChallengeId")) %>'

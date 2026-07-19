@@ -13,9 +13,18 @@ namespace FlagForge.Challenges
         private readonly ChallengeRepository _challenges = new ChallengeRepository();
         private readonly CategoryRepository _categories = new CategoryRepository();
 
+        // Upload safety: /Uploads is web-servable, so only accept known-safe
+        // challenge attachment types and cap the size.
+        private static readonly string[] AllowedExtensions =
+            { ".zip", ".txt", ".pdf", ".png", ".jpg", ".jpeg", ".gif", ".pcap", ".bin" };
+        private const int MaxUploadBytes = 4 * 1024 * 1024; // 4 MB (matches ASP.NET's default request cap)
+
         protected void Page_Load(object sender, EventArgs e)
         {
             AuthHelper.RequireLogin();
+            // Site.Master owns the single server form; a FileUpload needs it posted
+            // as multipart/form-data or the file never reaches the server.
+            Form.Enctype = "multipart/form-data";
             if (!IsPostBack) LoadCategories();
         }
 
@@ -41,7 +50,12 @@ namespace FlagForge.Challenges
                 return;
             }
 
-            string relPath = SaveAttachmentIfAny();
+            string relPath, uploadError;
+            if (!TrySaveAttachment(out relPath, out uploadError))
+            {
+                Fail(uploadError);
+                return;
+            }
 
             string hash, salt;
             AuthHelper.CreateFlagHash(flag, out hash, out salt);
@@ -63,17 +77,35 @@ namespace FlagForge.Challenges
             Response.Redirect("~/Challenges/MyChallenges.aspx?submitted=1");
         }
 
-        private string SaveAttachmentIfAny()
+        // Validates then stores an optional attachment. Returns false with a message
+        // when the file is rejected; returns true (relPath may be null) otherwise.
+        private bool TrySaveAttachment(out string relPath, out string error)
         {
-            if (!fileUpload.HasFile) return null;
+            relPath = null;
+            error = null;
 
-            // Store under /Uploads with a unique, safe name. Keep the original extension.
-            string ext = Path.GetExtension(fileUpload.FileName);
+            if (!fileUpload.HasFile) return true; // attachment is optional
+
+            string ext = (Path.GetExtension(fileUpload.FileName) ?? "").ToLowerInvariant();
+            if (Array.IndexOf(AllowedExtensions, ext) < 0)
+            {
+                error = "That file type is not allowed. Accepted types: "
+                        + string.Join(", ", AllowedExtensions) + ".";
+                return false;
+            }
+            if (fileUpload.PostedFile.ContentLength > MaxUploadBytes)
+            {
+                error = "That file is too large. The maximum size is 4 MB.";
+                return false;
+            }
+
+            // Store under /Uploads with a unique, safe name. Keep the (validated) extension.
             string safeName = Guid.NewGuid().ToString("N") + ext;
             string folder = Server.MapPath("~/Uploads");
             if (!Directory.Exists(folder)) Directory.CreateDirectory(folder);
             fileUpload.SaveAs(Path.Combine(folder, safeName));
-            return "Uploads/" + safeName; // relative path stored in DB
+            relPath = "Uploads/" + safeName; // relative path stored in DB
+            return true;
         }
 
         private void Fail(string msg)
