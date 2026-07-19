@@ -2,6 +2,9 @@ using System;
 
 namespace FlagForge.Models
 {
+    // Plain data objects (POCOs). Both members code against these — do NOT
+    // change property names without telling the other member (shared contract).
+
     public class User
     {
         public int UserId { get; set; }
@@ -74,6 +77,7 @@ namespace FlagForge.Models
         public DateTime? UpdatedAt { get; set; }
     }
 
+    // Used by the three leaderboard views (Member 2 reads these).
     public class LeaderboardRow
     {
         public int Rank { get; set; }

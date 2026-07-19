@@ -1,21 +1,564 @@
-﻿/* Wrapping element */
-/* Set some basic padding to keep content from hitting the edges */
-.body-content {
-    margin-top: 15px;
-    padding-left: 15px;
-    padding-right: 15px;
+/* ============================================================
+   FlagForge - single stylesheet: palettes + layout + components.
+   The active palette is chosen by the data-theme attribute on <html>
+   (set by Site.Master from ThemeHelper). No file swapping.
+   ============================================================ */
+
+/* ---- Default palette = dark (used if no data-theme is set) ---- */
+:root,
+:root[data-theme="dark"] {
+    --bg: #0e1116;
+    --surface: #161b22;
+    --surface-2: #1c232d;
+    --border: #2a323d;
+    --text: #e7edf3;
+    --muted: #9aa7b4;
+    --primary: #2dd4a7;
+    --primary-contrast: #06231b;
+    --accent: #f0a542;
+    --danger: #f2555a;
+    --danger-soft: rgba(242,85,90,.14);
+    --success: #2dd4a7;
+    --success-soft: rgba(45,212,167,.14);
+    --focus-ring: rgba(45,212,167,.28);
+    --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-head: "Space Grotesk", "Inter", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
 }
 
-/* Set widths on the form inputs since otherwise they're 100% wide */
-input,
-select,
-textarea {
-    max-width: 280px;
-}
-
-/* Responsive: Portrait tablets and up */
-@media screen and (min-width: 768px) {
-    .body-content {
-        padding: 0;
+    /* ---- Light palette (soft off-white, not stark) ---- */
+    :root[data-theme="light"] {
+        --bg: #eef1f5;
+        --surface: #ffffff;
+        --surface-2: #e7ebf1;
+        --border: #d3d9e2;
+        --text: #1b2430;
+        --muted: #5a6774;
+        --primary: #12876a;
+        --primary-contrast: #ffffff;
+        --accent: #b8620f;
+        --danger: #c0392b;
+        --danger-soft: rgba(192,57,43,.10);
+        --success: #12876a;
+        --success-soft: rgba(18,135,106,.12);
+        --focus-ring: rgba(18,135,106,.22);
+        --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        --font-head: "Space Grotesk", "Inter", system-ui, sans-serif;
+        --font-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
     }
+
+    /* ---- Terminal palette (green phosphor, all monospace) ---- */
+    :root[data-theme="terminal"] {
+        --bg: #060a06;
+        --surface: #0b110b;
+        --surface-2: #0f180f;
+        --border: #1c331c;
+        --text: #b7f7b7;
+        --muted: #5f9e5f;
+        --primary: #39ff5f;
+        --primary-contrast: #05160a;
+        --accent: #eaff00;
+        --danger: #ff5f56;
+        --danger-soft: rgba(255,95,86,.14);
+        --success: #39ff5f;
+        --success-soft: rgba(57,255,95,.14);
+        --focus-ring: rgba(57,255,95,.28);
+        --font-body: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+        --font-head: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+        --font-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+    }
+
+        :root[data-theme="terminal"] .brand .mark::before {
+            content: "> ";
+        }
+
+/* ============================================================
+   Base
+   ============================================================ */
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+h1, h2, h3, h4 {
+    font-family: var(--font-head);
+    font-weight: 600;
+    line-height: 1.2;
+    margin: 0 0 .5em 0;
+    color: var(--text);
+}
+
+a {
+    color: var(--primary);
+    text-decoration: none;
+}
+
+    a:hover {
+        text-decoration: underline;
+    }
+
+code, .mono {
+    font-family: var(--font-mono);
+}
+
+/* ---- Layout ---- */
+/* The ASP.NET <form> wraps header/main/footer, so IT must be the flex column
+   (not body) for the footer to stick to the bottom on short pages. */
+body > form {
+    flex: 1 0 auto;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.container {
+    width: 100%;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+main {
+    flex: 1 0 auto;
+    padding: 32px 0 56px;
+}
+
+/* ---- Top bar ---- */
+.topbar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 40;
+}
+
+    .topbar .container {
+        display: flex;
+        align-items: center;
+        height: 60px;
+        gap: 24px;
+    }
+
+.brand {
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: -.3px;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+    .brand:hover {
+        text-decoration: none;
+    }
+
+    .brand .mark {
+        color: var(--primary);
+    }
+
+.nav {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    margin-left: 8px;
+}
+
+    .nav a {
+        color: var(--muted);
+        padding: 8px 12px;
+        border-radius: 8px;
+        font-weight: 500;
+    }
+
+        .nav a:hover {
+            color: var(--text);
+            background: var(--surface-2);
+            text-decoration: none;
+        }
+
+.nav-right {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.nav-user {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+    .nav-user b {
+        color: var(--text);
+    }
+
+/* ---- Buttons ---- */
+.btn {
+    display: inline-block;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    padding: 9px 16px;
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform .04s ease, background .15s ease, border-color .15s ease, filter .15s ease;
+}
+
+    .btn:active {
+        transform: translateY(1px);
+    }
+
+.btn-primary {
+    background: var(--primary);
+    color: var(--primary-contrast);
+}
+
+    .btn-primary:hover {
+        filter: brightness(1.08);
+        text-decoration: none;
+    }
+
+.btn-ghost {
+    background: transparent;
+    color: var(--text);
+    border-color: var(--border);
+}
+
+    .btn-ghost:hover {
+        background: var(--surface-2);
+        text-decoration: none;
+    }
+
+.btn-block {
+    display: block;
+    width: 100%;
+    text-align: center;
+}
+
+.btn-sm {
+    padding: 6px 12px;
+    font-size: 13px;
+}
+
+/* ---- Cards / panels ---- */
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px;
+}
+
+    .card + .card {
+        margin-top: 18px;
+    }
+
+.card-title {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--muted);
+    margin-bottom: 14px;
+}
+
+.grid {
+    display: grid;
+    gap: 18px;
+}
+
+.grid-3 {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.grid-2 {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+@media (max-width: 800px) {
+    .grid-3, .grid-2 {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ---- Forms ---- */
+.form-narrow {
+    max-width: 420px;
+    margin: 0 auto;
+}
+
+.field {
+    margin-bottom: 16px;
+}
+
+    .field label {
+        display: block;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--muted);
+        margin-bottom: 6px;
+    }
+
+.input {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    color: var(--text);
+    padding: 11px 13px;
+    font-size: 15px;
+    font-family: var(--font-body);
+}
+
+    .input:focus {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px var(--focus-ring);
+    }
+
+.err {
+    color: var(--danger);
+    font-size: 13px;
+    margin-top: 5px;
+    display: block;
+}
+
+.notice {
+    display: block;
+    border-radius: 10px;
+    padding: 11px 14px;
+    font-size: 14px;
+    margin-bottom: 16px;
+}
+
+.notice-error {
+    background: var(--danger-soft);
+    color: var(--danger);
+    border: 1px solid var(--danger);
+}
+
+.notice-ok {
+    background: var(--success-soft);
+    color: var(--success);
+    border: 1px solid var(--success);
+}
+
+/* ---- Badges ---- */
+.badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .02em;
+}
+
+.badge-easy {
+    background: rgba(63,185,80,.16);
+    color: #4bd162;
+}
+
+.badge-medium {
+    background: rgba(210,153,34,.18);
+    color: #e0a92e;
+}
+
+.badge-hard {
+    background: rgba(219,109,40,.18);
+    color: #e2802f;
+}
+
+.badge-insane {
+    background: rgba(163,113,247,.20);
+    color: #b48cff;
+}
+
+.badge-cat {
+    background: var(--surface-2);
+    color: var(--muted);
+}
+
+.badge-firstblood {
+    background: rgba(242,85,90,.18);
+    color: #f4696e;
+}
+
+/* ---- Tables ---- */
+.table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+    .table th {
+        text-align: left;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: .06em;
+        color: var(--muted);
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .table td {
+        padding: 13px 12px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .table tr:hover td {
+        background: var(--surface-2);
+    }
+
+.rank {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    color: var(--muted);
+    width: 48px;
+}
+
+.rank-1 {
+    color: #e3b341;
+}
+
+.rank-2 {
+    color: #9aa7b4;
+}
+
+.rank-3 {
+    color: #cd7f32;
+}
+
+/* ---- Stat tiles ---- */
+.stat {
+    text-align: left;
+}
+
+    .stat .num {
+        font-family: var(--font-head);
+        font-size: 34px;
+        font-weight: 700;
+        color: var(--text);
+    }
+
+    .stat .lbl {
+        color: var(--muted);
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: .05em;
+    }
+
+    .stat .accent {
+        color: var(--primary);
+    }
+
+/* ---- Hero ---- */
+.hero {
+    padding: 56px 0 40px;
+}
+
+    .hero h1 {
+        font-size: 44px;
+        letter-spacing: -1px;
+        max-width: 14ch;
+    }
+
+    .hero p {
+        font-size: 18px;
+        color: var(--muted);
+        max-width: 52ch;
+        margin: 6px 0 24px;
+    }
+
+    .hero .cta {
+        display: flex;
+        gap: 12px;
+    }
+
+.flagline {
+    font-family: var(--font-mono);
+    color: var(--primary);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    display: inline-block;
+    margin-top: 28px;
+}
+
+/* ---- Footer ---- */
+.footer {
+    flex-shrink: 0;
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 13px;
+}
+
+    .footer .container {
+        display: flex;
+        align-items: center;
+        height: 54px;
+        gap: 16px;
+    }
+
+    .footer .theme-pick {
+        margin-left: auto;
+        display: flex;
+        gap: 6px;
+        align-items: center;
+    }
+
+        .footer .theme-pick a {
+            color: var(--muted);
+            padding: 4px 8px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            font-size: 12px;
+        }
+
+            .footer .theme-pick a:hover {
+                color: var(--text);
+                text-decoration: none;
+            }
+
+            .footer .theme-pick a.active {
+                color: var(--primary-contrast);
+                background: var(--primary);
+                border-color: var(--primary);
+            }
+
+.muted {
+    color: var(--muted);
+}
+
+.mt-0 {
+    margin-top: 0;
+}
+
+.mb-0 {
+    margin-bottom: 0;
+}
+
+.row-between {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
 }

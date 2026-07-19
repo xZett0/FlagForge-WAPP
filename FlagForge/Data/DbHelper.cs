@@ -5,6 +5,9 @@ using System.Data.SqlClient;
 
 namespace FlagForge.Data
 {
+    // Central ADO.NET access point. Every repository uses these so we have ONE
+    // place that opens connections and (critically) uses parameterised commands
+    // to prevent SQL injection.
     public static class DbHelper
     {
         private static string ConnString

@@ -128,3 +128,10 @@ GO
    Simplest reliable path -> register 'admin' through the site's Register page,
    then run:  UPDATE dbo.Users SET Role='Admin' WHERE Username='admin';
    That avoids hand-generating the hash. */
+
+INSERT INTO dbo.Users (Username, Email, PasswordHash, PasswordSalt, Role, DisplayName, Theme)
+VALUES (N'admin', N'admin@flagforge.local',
+        N'0eAImBbCLYKl1Q/OEKdA2xcpapFsrKNnmmUOMChyVV8=',
+        N'8mgto+5ePyk0+JVl1oypFw==',
+        N'Admin', N'Administrator', N'terminal');
+GO
