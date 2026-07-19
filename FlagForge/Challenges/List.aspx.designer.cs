@@ -15,6 +15,7 @@ namespace FlagForge.Challenges
         protected global::System.Web.UI.WebControls.Button btnFilter;
         protected global::System.Web.UI.WebControls.DropDownList ddlSort;
         protected global::System.Web.UI.WebControls.LinkButton lnkClear;
+        protected global::System.Web.UI.WebControls.Literal litCount;
         protected global::System.Web.UI.WebControls.Panel pnlEmpty;
         protected global::System.Web.UI.WebControls.Repeater rptChallenges;
     }

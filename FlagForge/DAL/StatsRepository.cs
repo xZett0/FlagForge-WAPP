@@ -60,6 +60,23 @@ namespace FlagForge.DAL
             return s;
         }
 
+        // Distinct solved challenges grouped by difficulty (for the dashboard breakdown).
+        public Dictionary<string, int> GetSolvesByDifficulty(int userId)
+        {
+            var dt = DbHelper.ExecuteQuery(
+                @"SELECT c.Difficulty, COUNT(DISTINCT s.ChallengeId) AS Cnt
+                  FROM Submissions s
+                  JOIN Challenges c ON c.ChallengeId = s.ChallengeId
+                  WHERE s.UserId=@u AND s.IsCorrect=1
+                  GROUP BY c.Difficulty",
+                new SqlParameter("@u", userId));
+
+            var map = new Dictionary<string, int>();
+            foreach (DataRow r in dt.Rows)
+                map[r["Difficulty"].ToString()] = Convert.ToInt32(r["Cnt"]);
+            return map;
+        }
+
         public List<RecentSolve> GetRecentSolves(int userId, int take)
         {
             var dt = DbHelper.ExecuteQuery(

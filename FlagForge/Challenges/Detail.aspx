@@ -39,6 +39,10 @@
                 You already solved this one. Nice work.
             </asp:Panel>
 
+            <asp:Panel ID="pnlOwner" runat="server" Visible="false">
+                <p class="muted mb-0">This is your challenge, so you can't submit a flag for it.</p>
+            </asp:Panel>
+
             <asp:Panel ID="pnlSubmit" runat="server">
                 <div style="display:flex;gap:10px;align-items:flex-start;">
                     <asp:TextBox ID="txtFlag" runat="server" CssClass="input mono" placeholder="flag{...}" style="flex:1;" />
@@ -47,6 +51,7 @@
                 <asp:RequiredFieldValidator runat="server" ControlToValidate="txtFlag"
                     Display="Dynamic" CssClass="err" ErrorMessage="Enter a flag to submit." />
                 <p class="muted" style="font-size:12px;margin-top:8px;">Flags are checked on the server. Wrong tries are logged but do not cost points.</p>
+                <asp:Literal ID="litAttempts" runat="server" />
             </asp:Panel>
 
             <asp:Panel ID="pnlLoginPrompt" runat="server" Visible="false">

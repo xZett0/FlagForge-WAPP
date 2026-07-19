@@ -14,6 +14,8 @@
             <p class="muted">Changes go back into the review queue. Leave the flag blank to keep the current one.</p>
 
             <asp:Label ID="lblMessage" runat="server" Visible="false" />
+            <asp:ValidationSummary runat="server" CssClass="notice notice-error"
+                HeaderText="Please fix the following:" DisplayMode="BulletList" />
 
             <div class="card">
                 <div class="field">
@@ -47,6 +49,17 @@
                 <div class="field">
                     <label>New flag (optional)</label>
                     <asp:TextBox ID="txtFlag" runat="server" CssClass="input mono" placeholder="Leave blank to keep current flag" MaxLength="200" />
+                </div>
+
+                <div class="field">
+                    <label>Attachment (optional)</label>
+                    <asp:Panel ID="pnlCurrentFile" runat="server" Visible="false" style="margin-bottom:8px;">
+                        <p class="muted mb-0" style="font-size:13px;">Current file:
+                            <a id="lnkCurrentFile" runat="server" target="_blank"></a></p>
+                        <asp:CheckBox ID="chkRemoveFile" runat="server" CssClass="muted" Text="Remove the current file" />
+                    </asp:Panel>
+                    <asp:FileUpload ID="fileUpload" runat="server" CssClass="input" />
+                    <p class="muted" style="font-size:12px;margin-top:6px;">Upload a new file to replace the current one. Leave blank to keep it.</p>
                 </div>
 
                 <div style="display:flex;gap:10px;">

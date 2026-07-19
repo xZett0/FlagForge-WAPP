@@ -28,6 +28,13 @@
         </div>
     </div>
 
+    <asp:Panel ID="pnlBreakdown" runat="server" Visible="false" CssClass="card" style="margin-top:22px;">
+        <div class="card-title">Solves by difficulty</div>
+        <div style="display:flex;gap:22px;flex-wrap:wrap;align-items:center;">
+            <asp:Literal ID="litBreakdown" runat="server" />
+        </div>
+    </asp:Panel>
+
     <div class="card" style="margin-top:22px;">
         <div class="card-title">Recent solves</div>
         <asp:Panel ID="pnlEmpty" runat="server" Visible="false">

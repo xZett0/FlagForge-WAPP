@@ -6,7 +6,7 @@ using FlagForge.Models;
 
 namespace FlagForge.Account
 {
-    public partial class Login : Page
+    public partial class Login : BasePage
     {
         private readonly UserRepository _users = new UserRepository();
 
@@ -43,10 +43,15 @@ namespace FlagForge.Account
             AuthHelper.SignIn(user.UserId, user.Username, user.Role, user.Theme);
 
             string returnUrl = Request.QueryString["returnUrl"];
-            if (!string.IsNullOrEmpty(returnUrl) && returnUrl.StartsWith("/"))
-                Response.Redirect(returnUrl);
-            else
-                Response.Redirect("~/Dashboard/Dashboard.aspx");
+            Response.Redirect(IsLocalUrl(returnUrl) ? returnUrl : "~/Dashboard/Dashboard.aspx");
+        }
+
+        // Only follow returnUrl if it points back into this site. Rejecting protocol-relative
+        // (//host) and backslash forms stops an open redirect to an external URL.
+        private static bool IsLocalUrl(string url)
+        {
+            if (string.IsNullOrEmpty(url)) return false;
+            return url[0] == '/' && (url.Length == 1 || (url[1] != '/' && url[1] != '\\'));
         }
 
         private User FindByEmail(string email)

@@ -6,7 +6,7 @@ using FlagForge.Models;
 
 namespace FlagForge.Account
 {
-    public partial class Register : Page
+    public partial class Register : BasePage
     {
         private readonly UserRepository _users = new UserRepository();
 

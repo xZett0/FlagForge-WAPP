@@ -50,6 +50,8 @@
         </div>
     </div>
 
+    <div class="muted" style="font-size:13px;margin-bottom:12px;"><asp:Literal ID="litCount" runat="server" /></div>
+
     <asp:Panel ID="pnlEmpty" runat="server" Visible="false" CssClass="card">
         <p class="muted mb-0">No challenges match. Try clearing the filters, or be the first to submit one.</p>
     </asp:Panel>

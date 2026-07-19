@@ -6,7 +6,7 @@ using FlagForge.Helpers;
 
 namespace FlagForge.Challenges
 {
-    public partial class List : Page
+    public partial class List : BasePage
     {
         private readonly ChallengeRepository _challenges = new ChallengeRepository();
         private readonly CategoryRepository _categories = new CategoryRepository();
@@ -40,6 +40,10 @@ namespace FlagForge.Challenges
                 txtCreator.Text,
                 ddlSort.SelectedValue,
                 uid);
+
+            litCount.Text = list.Count == 0
+                ? ""
+                : (list.Count == 1 ? "1 challenge" : list.Count + " challenges");
 
             if (list.Count == 0)
             {

@@ -6,7 +6,7 @@ using FlagForge.Models;
 
 namespace FlagForge.Challenges
 {
-    public partial class Detail : Page
+    public partial class Detail : BasePage
     {
         private readonly ChallengeRepository _challenges = new ChallengeRepository();
         private readonly SubmissionRepository _subs = new SubmissionRepository();
@@ -50,16 +50,29 @@ namespace FlagForge.Challenges
                 lnkFile.HRef = ResolveUrl("~/" + c.FilePath.TrimStart('~', '/'));
             }
 
-            // Submission area depends on auth + solved state.
+            // Submission area depends on auth + ownership + solved state.
             if (!AuthHelper.IsLoggedIn)
             {
                 pnlSubmit.Visible = false;
                 pnlLoginPrompt.Visible = true;
             }
+            else if (c.CreatorUserId == AuthHelper.CurrentUserId)
+            {
+                pnlSubmit.Visible = false;
+                pnlOwner.Visible = true;
+            }
             else if (c.SolvedByCurrentUser)
             {
                 pnlSubmit.Visible = false;
                 pnlSolved.Visible = true;
+            }
+            else
+            {
+                int tries = _subs.WrongAttempts(AuthHelper.CurrentUserId, ChallengeId);
+                litAttempts.Text = tries > 0
+                    ? "<p class='muted' style='font-size:12px;margin-top:8px;'>You've made "
+                        + tries + " attempt" + (tries == 1 ? "" : "s") + " on this challenge.</p>"
+                    : "";
             }
             return c;
         }
@@ -79,6 +92,13 @@ namespace FlagForge.Challenges
 
             int uid = AuthHelper.CurrentUserId;
 
+            // The creator can't score their own challenge (also enforced in the UI).
+            if (c.CreatorUserId == uid)
+            {
+                LoadChallenge();
+                return;
+            }
+
             // Already solved? Do not double-award.
             if (_subs.HasSolved(uid, ChallengeId))
             {
@@ -93,6 +113,7 @@ namespace FlagForge.Challenges
             {
                 _subs.InsertAttempt(ChallengeId, uid, false, null, false);
                 ShowResult(false, "That flag is not right. Keep digging.");
+                LoadChallenge();
                 return;
             }
 

@@ -6,7 +6,7 @@ using FlagForge.Helpers;
 
 namespace FlagForge.Challenges
 {
-    public partial class MyChallenges : Page
+    public partial class MyChallenges : BasePage
     {
         private readonly ChallengeRepository _challenges = new ChallengeRepository();
 

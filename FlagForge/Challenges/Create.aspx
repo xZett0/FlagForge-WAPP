@@ -6,6 +6,8 @@
         <p class="muted">An admin reviews every submission before it goes live. Set a difficulty and it will be worth points automatically.</p>
 
         <asp:Label ID="lblMessage" runat="server" Visible="false" />
+        <asp:ValidationSummary runat="server" CssClass="notice notice-error"
+            HeaderText="Please fix the following:" DisplayMode="BulletList" />
 
         <div class="card">
             <div class="field">

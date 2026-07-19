@@ -19,10 +19,12 @@ namespace FlagForge.Challenges
         protected global::System.Web.UI.WebControls.Panel pnlFile;
         protected global::System.Web.UI.HtmlControls.HtmlAnchor lnkFile;
         protected global::System.Web.UI.WebControls.Panel pnlSolved;
+        protected global::System.Web.UI.WebControls.Panel pnlOwner;
         protected global::System.Web.UI.WebControls.Panel pnlSubmit;
         protected global::System.Web.UI.WebControls.Label lblResult;
         protected global::System.Web.UI.WebControls.TextBox txtFlag;
         protected global::System.Web.UI.WebControls.Button btnSubmit;
+        protected global::System.Web.UI.WebControls.Literal litAttempts;
         protected global::System.Web.UI.WebControls.Panel pnlLoginPrompt;
     }
 }
