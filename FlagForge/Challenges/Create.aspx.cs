@@ -50,6 +50,18 @@ namespace FlagForge.Challenges
                 return;
             }
 
+            int categoryId;
+            if (!int.TryParse(ddlCategory.SelectedValue, out categoryId) || !_categories.Exists(categoryId))
+            {
+                Fail("Pick a valid category.");
+                return;
+            }
+            if (!ScoringHelper.IsValidDifficulty(difficulty))
+            {
+                Fail("Pick a valid difficulty.");
+                return;
+            }
+
             string relPath, uploadError;
             if (!TrySaveAttachment(out relPath, out uploadError))
             {
@@ -64,7 +76,7 @@ namespace FlagForge.Challenges
             {
                 Title = title,
                 Description = desc,
-                CategoryId = int.Parse(ddlCategory.SelectedValue),
+                CategoryId = categoryId,
                 Difficulty = difficulty,
                 BasePoints = ScoringHelper.BasePointsFor(difficulty),
                 FlagHash = hash,
@@ -73,7 +85,15 @@ namespace FlagForge.Challenges
                 CreatorUserId = AuthHelper.CurrentUserId
             };
 
-            _challenges.Insert(c);
+            try
+            {
+                _challenges.Insert(c);
+            }
+            catch
+            {
+                DeleteUpload(relPath);
+                throw;
+            }
             Response.Redirect("~/Challenges/MyChallenges.aspx?submitted=1");
         }
 
@@ -106,6 +126,17 @@ namespace FlagForge.Challenges
             fileUpload.SaveAs(Path.Combine(folder, safeName));
             relPath = "Uploads/" + safeName; // relative path stored in DB
             return true;
+        }
+
+        private void DeleteUpload(string relPath)
+        {
+            if (string.IsNullOrEmpty(relPath)) return;
+            try
+            {
+                string full = Server.MapPath("~/" + relPath.TrimStart('~', '/'));
+                if (File.Exists(full)) File.Delete(full);
+            }
+            catch { /* best effort cleanup */ }
         }
 
         private void Fail(string msg)

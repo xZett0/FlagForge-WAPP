@@ -70,12 +70,24 @@ namespace FlagForge.Challenges
             string newFlag = (txtFlag.Text ?? "").Trim();
             bool changeFlag = newFlag.Length > 0;
 
+            int categoryId;
+            if (!int.TryParse(ddlCategory.SelectedValue, out categoryId) || !_categories.Exists(categoryId))
+            {
+                Fail("Pick a valid category.");
+                return;
+            }
+            if (!ScoringHelper.IsValidDifficulty(difficulty))
+            {
+                Fail("Pick a valid difficulty.");
+                return;
+            }
+
             var c = new Challenge
             {
                 ChallengeId = ChallengeId,
                 Title = ValidationHelper.SafeTrim(txtTitle.Text, 120),
                 Description = (txtDescription.Text ?? "").Trim(),
-                CategoryId = int.Parse(ddlCategory.SelectedValue),
+                CategoryId = categoryId,
                 Difficulty = difficulty,
                 BasePoints = ScoringHelper.BasePointsFor(difficulty),
                 FilePath = existing.FilePath,
@@ -90,8 +102,21 @@ namespace FlagForge.Challenges
                 c.FlagSalt = salt;
             }
 
-            _challenges.Update(c, changeFlag);
+            // 0 rows means it stopped being editable (e.g. approved) since we loaded it.
+            if (_challenges.Update(c, changeFlag) == 0)
+            {
+                pnlForm.Visible = false;
+                pnlBlocked.Visible = true;
+                return;
+            }
             Response.Redirect("~/Challenges/MyChallenges.aspx");
+        }
+
+        private void Fail(string msg)
+        {
+            lblMessage.Visible = true;
+            lblMessage.CssClass = "notice notice-error";
+            lblMessage.Text = Server.HtmlEncode(msg);
         }
     }
 }

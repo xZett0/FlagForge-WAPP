@@ -19,8 +19,8 @@ namespace FlagForge.DAL
 
             if (!string.IsNullOrWhiteSpace(search))
             {
-                where += " AND c.Title LIKE @q ";
-                ps.Add(new SqlParameter("@q", "%" + search.Trim() + "%"));
+                where += " AND c.Title LIKE @q ESCAPE '\\' ";
+                ps.Add(new SqlParameter("@q", "%" + EscapeLike(search.Trim()) + "%"));
             }
             if (categoryId.HasValue && categoryId.Value > 0)
             {
@@ -34,8 +34,8 @@ namespace FlagForge.DAL
             }
             if (!string.IsNullOrWhiteSpace(creator))
             {
-                where += " AND u.Username LIKE @creator ";
-                ps.Add(new SqlParameter("@creator", "%" + creator.Trim() + "%"));
+                where += " AND u.Username LIKE @creator ESCAPE '\\' ";
+                ps.Add(new SqlParameter("@creator", "%" + EscapeLike(creator.Trim()) + "%"));
             }
 
             string orderBy;
@@ -166,6 +166,15 @@ namespace FlagForge.DAL
             return DbHelper.ExecuteNonQuery(sql,
                 new SqlParameter("@Id", challengeId),
                 new SqlParameter("@Uid", userId));
+        }
+
+        // Escape LIKE metacharacters so a user typing % or _ searches for the literal.
+        private static string EscapeLike(string s)
+        {
+            return s.Replace("\\", "\\\\")
+                    .Replace("%", "\\%")
+                    .Replace("_", "\\_")
+                    .Replace("[", "\\[");
         }
 
         private Challenge MapList(DataRow r)

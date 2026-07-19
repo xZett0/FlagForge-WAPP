@@ -39,6 +39,23 @@ namespace FlagForge.DAL
                 new SqlParameter("@fb", firstBlood));
         }
 
+        // Records a correct solve only if this user has none yet, in one statement so
+        // a double-click or concurrent post can't award the same challenge twice.
+        // Returns 1 if this call scored the solve, 0 if a solve already existed.
+        public int InsertSolveIfFirst(int challengeId, int userId, int pointsAwarded, bool firstBlood)
+        {
+            const string sql =
+                @"INSERT INTO Submissions (ChallengeId, UserId, IsCorrect, PointsAwarded, IsFirstBlood)
+                  SELECT @c, @u, 1, @pts, @fb
+                  WHERE NOT EXISTS (SELECT 1 FROM Submissions
+                                    WHERE ChallengeId=@c AND UserId=@u AND IsCorrect=1);";
+            return DbHelper.ExecuteNonQuery(sql,
+                new SqlParameter("@c", challengeId),
+                new SqlParameter("@u", userId),
+                new SqlParameter("@pts", pointsAwarded),
+                new SqlParameter("@fb", firstBlood));
+        }
+
         // How many wrong attempts a user has made on a challenge (simple anti-spam display).
         public int WrongAttempts(int userId, int challengeId)
         {

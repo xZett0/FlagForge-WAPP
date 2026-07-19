@@ -15,6 +15,18 @@ namespace FlagForge.Helpers
             }
         }
 
+        public static bool IsValidDifficulty(string difficulty)
+        {
+            switch (difficulty)
+            {
+                case "Easy":
+                case "Medium":
+                case "Hard":
+                case "Insane": return true;
+                default:       return false;
+            }
+        }
+
         public const double FirstBloodBonus = 0.15; // +15% to the first solver
 
         // Points a solver earns. isFirstBlood => base + 15% bonus.

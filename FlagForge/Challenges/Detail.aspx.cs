@@ -99,7 +99,13 @@ namespace FlagForge.Challenges
             // Correct. First blood = nobody has solved it yet.
             bool firstBlood = _subs.SolverCount(ChallengeId) == 0;
             int award = ScoringHelper.ComputeAward(c.BasePoints, firstBlood);
-            _subs.InsertAttempt(ChallengeId, uid, true, award, firstBlood);
+
+            if (_subs.InsertSolveIfFirst(ChallengeId, uid, award, firstBlood) == 0)
+            {
+                ShowResult(true, "You already solved this one.");
+                LoadChallenge();
+                return;
+            }
 
             string msg = firstBlood
                 ? "Correct, and you got first blood. +" + award + " points."
