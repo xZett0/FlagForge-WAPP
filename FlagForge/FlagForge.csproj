@@ -234,7 +234,9 @@
     <Compile Include="DAL\UserRepository.cs" />
     <Compile Include="Data\DbHelper.cs" />
     <Compile Include="Helpers\AuthHelper.cs" />
-    <Compile Include="Helpers\BasePage.cs" />
+    <Compile Include="Helpers\BasePage.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
     <Compile Include="Helpers\ScoringHelper.cs" />
     <Compile Include="Helpers\UploadHelper.cs" />
     <Compile Include="Helpers\ThemeHelper.cs" />
