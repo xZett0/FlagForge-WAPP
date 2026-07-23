@@ -130,6 +130,8 @@
     <Content Include="Dashboard\Dashboard.aspx" />
     <Content Include="Database\schema.sql" />
     <Content Include="Default.aspx" />
+    <Content Include="Leaderboard\Category.aspx" />
+    <Content Include="Leaderboard\Global.aspx" />
     <Content Include="WriteUps\Create.aspx" />
     <Content Include="WriteUps\Detail.aspx" />
     <Content Include="WriteUps\Edit.aspx" />
@@ -256,6 +258,7 @@
     </Compile>
     <Compile Include="DAL\CategoryRepository.cs" />
     <Compile Include="DAL\ChallengeRepository.cs" />
+    <Compile Include="DAL\LeaderboardRepository.cs" />
     <Compile Include="DAL\SubmissionRepository.cs" />
     <Compile Include="DAL\UserRepository.cs" />
     <Compile Include="DAL\WriteUpRepository.cs" />
@@ -297,6 +300,20 @@
     <Compile Include="Helpers\ThemeHelper.cs" />
     <Compile Include="Helpers\ValidationHelper.cs" />
     <Compile Include="Helpers\VideoHelper.cs" />
+    <Compile Include="Leaderboard\Category.aspx.cs">
+      <DependentUpon>Category.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Leaderboard\Category.aspx.designer.cs">
+      <DependentUpon>Category.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Leaderboard\Global.aspx.cs">
+      <DependentUpon>Global.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Leaderboard\Global.aspx.designer.cs">
+      <DependentUpon>Global.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Models\Models.cs" />
     <Compile Include="Account\Login.aspx.cs">
       <DependentUpon>Login.aspx</DependentUpon>
