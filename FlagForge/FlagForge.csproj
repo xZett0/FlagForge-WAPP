@@ -132,6 +132,7 @@
     <Content Include="Default.aspx" />
     <Content Include="Leaderboard\Category.aspx" />
     <Content Include="Leaderboard\Global.aspx" />
+    <Content Include="Settings\Profile.aspx" />
     <Content Include="WriteUps\Create.aspx" />
     <Content Include="WriteUps\Detail.aspx" />
     <Content Include="WriteUps\Edit.aspx" />
@@ -313,6 +314,13 @@
     </Compile>
     <Compile Include="Leaderboard\Global.aspx.designer.cs">
       <DependentUpon>Global.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Settings\Profile.aspx.cs">
+      <DependentUpon>Profile.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Settings\Profile.aspx.designer.cs">
+      <DependentUpon>Profile.aspx</DependentUpon>
     </Compile>
     <Compile Include="Models\Models.cs" />
     <Compile Include="Account\Login.aspx.cs">

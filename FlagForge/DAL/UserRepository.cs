@@ -60,6 +60,18 @@ namespace FlagForge.DAL
                 new SqlParameter("@Theme", u.Theme ?? "light"));
         }
 
+        // Sets a new password hash+salt. Caller verifies the current password first
+        // (Settings) and generates the new hash with AuthHelper.CreatePasswordHash.
+        // Shared file: agreed with Member 1 / flagged in PR.
+        public int UpdatePassword(int userId, string passwordHash, string passwordSalt)
+        {
+            return DbHelper.ExecuteNonQuery(
+                "UPDATE Users SET PasswordHash=@h, PasswordSalt=@s WHERE UserId=@id",
+                new SqlParameter("@h", passwordHash),
+                new SqlParameter("@s", passwordSalt),
+                new SqlParameter("@id", userId));
+        }
+
         public int UpdateProfile(User u)
         {
             const string sql =
