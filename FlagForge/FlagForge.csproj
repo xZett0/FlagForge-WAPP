@@ -101,6 +101,9 @@
     <Content Include="Account\Login.aspx" />
     <Content Include="Account\Logout.aspx" />
     <Content Include="Account\Register.aspx" />
+    <Content Include="Admin\Approvals.aspx" />
+    <Content Include="Admin\Categories.aspx" />
+    <Content Include="Admin\Users.aspx" />
     <Content Include="Challenges\Create.aspx" />
     <Content Include="Challenges\Detail.aspx" />
     <Content Include="Challenges\Edit.aspx" />
@@ -229,6 +232,27 @@
     </Compile>
     <Compile Include="Challenges\MyChallenges.aspx.designer.cs">
       <DependentUpon>MyChallenges.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\Approvals.aspx.cs">
+      <DependentUpon>Approvals.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\Approvals.aspx.designer.cs">
+      <DependentUpon>Approvals.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\Categories.aspx.cs">
+      <DependentUpon>Categories.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\Categories.aspx.designer.cs">
+      <DependentUpon>Categories.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\Users.aspx.cs">
+      <DependentUpon>Users.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\Users.aspx.designer.cs">
+      <DependentUpon>Users.aspx</DependentUpon>
     </Compile>
     <Compile Include="DAL\CategoryRepository.cs" />
     <Compile Include="DAL\ChallengeRepository.cs" />

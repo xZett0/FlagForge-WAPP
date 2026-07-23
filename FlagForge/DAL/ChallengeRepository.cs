@@ -168,6 +168,53 @@ namespace FlagForge.DAL
                 new SqlParameter("@Uid", userId));
         }
 
+        // ================= Admin moderation (Member 2 - Admin/Approvals) =================
+        // Added for the Admin module. Shared file: agreed with Member 1 / flagged in PR.
+
+        // Challenges in a given status (e.g. "Pending") for the approval queue.
+        public List<Challenge> GetByStatus(string status)
+        {
+            const string sql =
+                @"SELECT c.*, cat.Name AS CategoryName, u.Username AS CreatorName,
+                    0 AS SolveCount, 0 AS SolvedByMe
+                  FROM Challenges c
+                  JOIN Categories cat ON cat.CategoryId = c.CategoryId
+                  JOIN Users u ON u.UserId = c.CreatorUserId
+                  WHERE c.Status = @status
+                  ORDER BY c.CreatedAt DESC";
+            var dt = DbHelper.ExecuteQuery(sql, new SqlParameter("@status", status));
+            var list = new List<Challenge>();
+            foreach (DataRow r in dt.Rows) list.Add(MapList(r));
+            return list;
+        }
+
+        // Approve a pending challenge. Guarded to Status='Pending' so a double-click
+        // or a stale page can't re-approve. Returns rows affected (0 = not pending).
+        public int Approve(int challengeId, int adminUserId)
+        {
+            const string sql =
+                @"UPDATE Challenges
+                     SET Status='Approved', ApprovedAt=GETDATE(),
+                         ApprovedByUserId=@admin, RejectReason=NULL
+                   WHERE ChallengeId=@id AND Status='Pending'";
+            return DbHelper.ExecuteNonQuery(sql,
+                new SqlParameter("@admin", adminUserId),
+                new SqlParameter("@id", challengeId));
+        }
+
+        // Reject a pending challenge with a reason. Also Status='Pending'-guarded.
+        public int Reject(int challengeId, int adminUserId, string reason)
+        {
+            const string sql =
+                @"UPDATE Challenges
+                     SET Status='Rejected', RejectReason=@reason, ApprovedByUserId=@admin
+                   WHERE ChallengeId=@id AND Status='Pending'";
+            return DbHelper.ExecuteNonQuery(sql,
+                new SqlParameter("@reason", reason),
+                new SqlParameter("@admin", adminUserId),
+                new SqlParameter("@id", challengeId));
+        }
+
         // Escape LIKE metacharacters so a user typing % or _ searches for the literal.
         private static string EscapeLike(string s)
         {

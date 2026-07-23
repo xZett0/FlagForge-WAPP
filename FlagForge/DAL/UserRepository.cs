@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
 using FlagForge.Data;
@@ -68,6 +69,46 @@ namespace FlagForge.DAL
                 DbHelper.Param("@Bio", u.Bio),
                 new SqlParameter("@Theme", u.Theme ?? "light"),
                 new SqlParameter("@Id", u.UserId));
+        }
+
+        // ================= Admin user management (Member 2 - Admin/Users) =================
+        // Added for the Admin module. Shared file: agreed with Member 1 / flagged in PR.
+
+        public List<User> GetAll()
+        {
+            var dt = DbHelper.ExecuteQuery("SELECT * FROM Users ORDER BY Username");
+            var list = new List<User>();
+            foreach (DataRow r in dt.Rows) list.Add(Map(r));
+            return list;
+        }
+
+        public int SetRole(int userId, string role)
+        {
+            return DbHelper.ExecuteNonQuery(
+                "UPDATE Users SET Role=@role WHERE UserId=@id",
+                new SqlParameter("@role", role),
+                new SqlParameter("@id", userId));
+        }
+
+        // True if the user is referenced anywhere (challenges they made or approved,
+        // submissions, write-ups). Deleting such a user would break referential
+        // integrity, so the Admin page blocks it with a message instead.
+        public bool HasDependentRecords(int userId)
+        {
+            object o = DbHelper.ExecuteScalar(
+                @"SELECT
+                    (SELECT COUNT(1) FROM Challenges  WHERE CreatorUserId=@u OR ApprovedByUserId=@u)
+                  + (SELECT COUNT(1) FROM Submissions WHERE UserId=@u)
+                  + (SELECT COUNT(1) FROM WriteUps    WHERE UserId=@u)",
+                new SqlParameter("@u", userId));
+            return System.Convert.ToInt32(o) > 0;
+        }
+
+        public int Delete(int userId)
+        {
+            return DbHelper.ExecuteNonQuery(
+                "DELETE FROM Users WHERE UserId=@id",
+                new SqlParameter("@id", userId));
         }
 
         private User Map(DataRow r)
