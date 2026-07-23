@@ -113,22 +113,13 @@ GO
 
 /* Admin account.
    Username: admin
-   Password: Admin@123   (CHANGE after first login)
+   Password: admin123   (CHANGE after first login)
    Hash/Salt below are PBKDF2 (SHA256, 100k iterations) of the password above,
-   matching AuthHelper.HashPassword. If you change the algorithm, regenerate these
-   by registering a user and copying the values, or via a one-off console call. */
-INSERT INTO dbo.Users (Username, Email, PasswordHash, PasswordSalt, Role, DisplayName, Theme)
-VALUES (N'admin', N'admin@flagforge.local',
-        N'REPLACE_WITH_GENERATED_HASH',
-        N'REPLACE_WITH_GENERATED_SALT',
-        N'Admin', N'Administrator', N'terminal');
-GO
+   matching AuthHelper.CreatePasswordHash. If you change the algorithm, regenerate
+   these by registering a user and copying the values, or via a one-off console call.
 
-/* NOTE on the admin seed:
-   Simplest reliable path -> register 'admin' through the site's Register page,
-   then run:  UPDATE dbo.Users SET Role='Admin' WHERE Username='admin';
-   That avoids hand-generating the hash. */
-
+   Alternative if the hash ever stops matching: register 'admin' through the site's
+   Register page, then run  UPDATE dbo.Users SET Role='Admin' WHERE Username='admin'; */
 INSERT INTO dbo.Users (Username, Email, PasswordHash, PasswordSalt, Role, DisplayName, Theme)
 VALUES (N'admin', N'admin@flagforge.local',
         N'0eAImBbCLYKl1Q/OEKdA2xcpapFsrKNnmmUOMChyVV8=',
